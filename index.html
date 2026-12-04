@@ -2722,36 +2722,6 @@ if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child
 
     const c = child.contract || {};
 
-      const champsAverifier = [
-  "contractType",
-  "contractStart",
-  "contractEnd",
-  "weeklyHours",
-  "workedWeeks",
-  "absentWeeks",
-  "monthlyHours",
-  "monthlyDays",
-  "hourlyRate",
-  "monthlyGross",
-  "monthlyNet",
-  "maintenanceIndex",
-  "maintenanceFee",
-  "mealFee",
-  "snackFee",
-  "mealHabitual",
-  "snackHabitual",
-  "contractNotes"
-];
-
-const champsManquants = champsAverifier.filter(
-  champ => !document.getElementById(champ)
-);
-
-if(champsManquants.length){
-  alert("Champs absents du formulaire :\n" + champsManquants.join("\n"));
-  return;
-}
-
     document.getElementById("contractType").value =
       c.type || "CDI";
 
