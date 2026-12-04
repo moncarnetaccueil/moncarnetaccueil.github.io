@@ -2543,6 +2543,8 @@ function saveProfile(){
 
 function openFamilyModal(id = null){
 
+  alert("La fenêtre de modification de famille est appelée");
+  
   const family = id
     ? families.find(f => f.id === id)
     : null;
