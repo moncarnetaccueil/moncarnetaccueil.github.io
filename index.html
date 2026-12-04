@@ -2639,6 +2639,8 @@ if(!child){
 
     alert("Enfant retrouvé : " + child.firstName + "\nFamille : " + (family ? "retrouvée" : "non retrouvée"));
 
+    try {
+
     document.getElementById("childModalTitle").textContent =
       "👶 Modifier l’enfant";
 
@@ -2748,7 +2750,13 @@ if(!child){
 
     });
 
+      } catch(error) {
+  alert("ERREUR pendant le chargement de la fiche :\n" + error.stack);
+  return;
+}
+      
   } else {
+
 
     document.getElementById("childModalTitle").textContent =
       "👶 Ajouter un enfant";
