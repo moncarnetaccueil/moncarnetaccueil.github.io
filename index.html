@@ -2544,8 +2544,6 @@ function saveProfile(){
 ========================= */
 
 function openFamilyModal(id = null){
-
-  alert("La fenêtre de modification de famille est appelée");
   
   const family = id
     ? families.find(f => f.id === id)
@@ -2578,7 +2576,6 @@ function openFamilyModal(id = null){
   document.getElementById("familyPajemploi").value =
     family?.pajemploi || "";
 
-alert("J'arrive à l'ouverture de la fenêtre");
   
   openModal("familyModal");
 
@@ -3213,7 +3210,7 @@ function renderFamilies(){
           </button>
 
           <button class="btn light small"
-onclick="alert('Le bouton Modifier répond'); openFamilyModal('${family.id}')">
+onclick="openFamilyModal('${family.id}')"
 ＋ Ajouter un enfant
           </button>
 
