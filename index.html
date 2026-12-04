@@ -1828,7 +1828,7 @@ body.printing-coupon #monthlyCouponPaper .coupon-columns > .coupon-card:last-chi
 <!-- MODAL ENFANT -->
 <div id="childModal" class="modal">
 
- <div class="modal-box" oninput="saveChildDraft()" onchange="saveChildDraft()">
+ <div class="modal-box">
 
     <div class="modal-header">
       <h2 id="childModalTitle">👶 Ajouter un enfant</h2>
@@ -2484,36 +2484,8 @@ function openModal(id){
 }
 
 function closeModal(id){
-
-  if(id === "childModal" && !childFormSaved){
-
-    if(!confirm("Tu as des modifications non enregistrées. Souhaites-tu vraiment fermer cette fiche ? Ton brouillon sera conservé.")){
-      return;
-    }
-
-    clearTimeout(childDraftTimer);
-
-    localStorage.setItem(
-      getChildDraftKey(),
-      JSON.stringify(getChildFormData())
-    );
-
-  }
-
   document.getElementById(id).classList.remove("show");
 }
-
-window.addEventListener("click", function(e){
-
-  document.querySelectorAll(".modal").forEach(modal => {
-
-    if(e.target === modal){
-      closeModal(modal.id);
-    }
-
-  });
-
-});
 
 
 /* =========================
@@ -2607,173 +2579,70 @@ function openFamilyModal(id = null){
 }
   
 function openChildModal(id = null, familyId = null){
-  
-alert("La fonction openChildModal est appelée");
-  
-try {
+
   clearChildForm();
-  alert("Le formulaire a été réinitialisé");
-} catch(error) {
-  alert("Erreur : " + error.stack);
-  return;
-}
-
-  childFormSaved = true;
-
 
   if(id){
 
     const child = children.find(c => c.id === id);
 
-if(!child){
-  alert(
-    "Enfant introuvable !\n\nID demandé : " + id +
-    "\n\nID des enfants enregistrés : " +
-    children.map(c => c.id).join(", ")
-  );
-  return;
-}
+    if(!child){
+      alert("Enfant introuvable.");
+      return;
+    }
 
     const family = families.find(f => f.id === child.familyId);
-
-    alert("Enfant retrouvé : " + child.firstName + "\nFamille : " + (family ? "retrouvée" : "non retrouvée"));
-
-    try {
-
-      const champsAverifier = [
-  "childModalTitle",
-  "childId",
-  "childFamilyId",
-  "childLastName",
-  "childFirstName",
-  "childBirthDate",
-  "childHireDate",
-  "contractType",
-  "contractStart",
-  "contractEnd",
-  "weeklyHours",
-  "workedWeeks",
-  "absentWeeks",
-  "monthlyHours",
-  "monthlyDays",
-  "hourlyRate",
-  "monthlyGross",
-  "monthlyNet",
-  "maintenanceIndex",
-  "maintenanceFee",
-  "mealFee",
-  "snackFee",
-  "mealHabitual",
-  "snackHabitual",
-  "contractNotes"
-];
-
-for(let day = 0; day <= 6; day++){
-  champsAverifier.push("scheduleStart" + day);
-  champsAverifier.push("scheduleEnd" + day);
-}
-
-const champsManquants = champsAverifier.filter(
-  champ => !document.getElementById(champ)
-);
-
-if(champsManquants.length){
-  alert("CHAMPS INTROUVABLES :\n" + champsManquants.join("\n"));
-  return;
-}
 
     document.getElementById("childModalTitle").textContent =
       "👶 Modifier l’enfant";
 
     document.getElementById("childId").value = child.id;
+    document.getElementById("childFamilyId").value = child.familyId || "";
+    document.getElementById("childLastName").value = child.lastName || "";
+    document.getElementById("childFirstName").value = child.firstName || "";
+    document.getElementById("childBirthDate").value = child.birthDate || "";
+    document.getElementById("childHireDate").value = child.hireDate || "";
 
-    document.getElementById("childFamilyId").value =
-      child.familyId || "";
+    const parent = family?.parent1 || child.parent || {};
 
-    document.getElementById("childLastName").value =
-      child.lastName || "";
+    const parentLastNameField = document.getElementById("parentLastName");
+    if(parentLastNameField) parentLastNameField.value = parent.lastName || "";
 
-    document.getElementById("childFirstName").value =
-      child.firstName || "";
+    const parentFirstNameField = document.getElementById("parentFirstName");
+    if(parentFirstNameField) parentFirstNameField.value = parent.firstName || "";
 
-    document.getElementById("childBirthDate").value =
-      child.birthDate || "";
+    const parentAddressField = document.getElementById("parentAddress");
+    if(parentAddressField) parentAddressField.value =
+      family?.address || child.parent?.address || "";
 
-    document.getElementById("childHireDate").value =
-      child.hireDate || "";
-      
-const parent = family?.parent1 || child.parent || {};
+    const parentPhoneField = document.getElementById("parentPhone");
+    if(parentPhoneField) parentPhoneField.value =
+      family?.phone || child.parent?.phone || "";
 
-const parentLastNameField = document.getElementById("parentLastName");
-if(parentLastNameField) parentLastNameField.value = parent.lastName || "";
-
-const parentFirstNameField = document.getElementById("parentFirstName");
-if(parentFirstNameField) parentFirstNameField.value = parent.firstName || "";
-
-const parentAddressField = document.getElementById("parentAddress");
-if(parentAddressField) parentAddressField.value = family?.address || child.parent?.address || "";
-
-const parentPhoneField = document.getElementById("parentPhone");
-if(parentPhoneField) parentPhoneField.value = family?.phone || child.parent?.phone || "";
-
-const parentPajemploiField = document.getElementById("parentPajemploi");
-if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child.parent?.pajemploi || "";
+    const parentPajemploiField = document.getElementById("parentPajemploi");
+    if(parentPajemploiField) parentPajemploiField.value =
+      family?.pajemploi || child.parent?.pajemploi || "";
 
     const c = child.contract || {};
 
-    document.getElementById("contractType").value =
-      c.type || "CDI";
-
-    document.getElementById("contractStart").value =
-      c.start || "";
-
-    document.getElementById("contractEnd").value =
-      c.end || "";
-
-    document.getElementById("weeklyHours").value =
-      c.weeklyHours || "";
-
-    document.getElementById("workedWeeks").value =
-      c.workedWeeks || "";
-
-    document.getElementById("absentWeeks").value =
-      c.absentWeeks || "";
-
-    document.getElementById("monthlyHours").value =
-      c.monthlyHours || "";
-
-    document.getElementById("monthlyDays").value =
-      c.monthlyDays || "";
-
-    document.getElementById("hourlyRate").value =
-      c.hourlyRate || "";
-
-    document.getElementById("monthlyGross").value =
-      c.monthlyGross ?? "";
-
-    document.getElementById("monthlyNet").value =
-      c.monthlyNet ?? "";
-
-    document.getElementById("maintenanceIndex").value =
-      c.maintenanceIndex ?? 0.435;
-
-    document.getElementById("maintenanceFee").value =
-      c.maintenanceFee || "";
-
-    document.getElementById("mealFee").value =
-      c.mealFee || "";
-
-    document.getElementById("snackFee").value =
-      c.snackFee || "";
-
-    document.getElementById("mealHabitual").checked =
-      c.mealHabitual === true;
-
-    document.getElementById("snackHabitual").checked =
-      c.snackHabitual === true;
-
-    document.getElementById("contractNotes").value =
-      c.notes || "";
+    document.getElementById("contractType").value = c.type || "CDI";
+    document.getElementById("contractStart").value = c.start || "";
+    document.getElementById("contractEnd").value = c.end || "";
+    document.getElementById("weeklyHours").value = c.weeklyHours || "";
+    document.getElementById("workedWeeks").value = c.workedWeeks || "";
+    document.getElementById("absentWeeks").value = c.absentWeeks || "";
+    document.getElementById("monthlyHours").value = c.monthlyHours || "";
+    document.getElementById("monthlyDays").value = c.monthlyDays || "";
+    document.getElementById("hourlyRate").value = c.hourlyRate || "";
+    document.getElementById("monthlyGross").value = c.monthlyGross ?? "";
+    document.getElementById("monthlyNet").value = c.monthlyNet ?? "";
+    document.getElementById("maintenanceIndex").value = c.maintenanceIndex ?? 0.435;
+    document.getElementById("maintenanceFee").value = c.maintenanceFee || "";
+    document.getElementById("mealFee").value = c.mealFee || "";
+    document.getElementById("snackFee").value = c.snackFee || "";
+    document.getElementById("mealHabitual").checked = c.mealHabitual === true;
+    document.getElementById("snackHabitual").checked = c.snackHabitual === true;
+    document.getElementById("contractNotes").value = c.notes || "";
 
     document.querySelectorAll(".workday").forEach(cb => {
 
@@ -2791,19 +2660,12 @@ if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child
 
     });
 
-      } catch(error) {
-  alert("ERREUR pendant le chargement de la fiche :\n" + error.stack);
-  return;
-}
-      
   } else {
-
 
     document.getElementById("childModalTitle").textContent =
       "👶 Ajouter un enfant";
 
-    document.getElementById("childFamilyId").value =
-      familyId || "";
+    document.getElementById("childFamilyId").value = familyId || "";
 
     if(familyId){
 
@@ -2832,11 +2694,7 @@ if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child
 
   }
 
-  alert("Les informations de l'enfant ont été chargées. Ouverture du formulaire.");
-
   openModal("childModal");
-
-  restoreChildDraft();
 
 }
 
@@ -2961,180 +2819,10 @@ function clearChildForm(){
 
 }
 
-  
-function getChildDraftKey(){
-
-  const id =
-    document.getElementById("childId").value;
-
-  const familyId =
-    document.getElementById("childFamilyId").value;
-
-  if(id){
-    return "afa_child_draft_" + id;
-  }
-
-  if(familyId){
-    return "afa_child_draft_family_" + familyId;
-  }
-
-  return "afa_child_draft_new";
-}
-  
-
-function getChildFormData(){
-
-  const fields = [
-    "childId",
-    "childFamilyId",
-    "childLastName",
-    "childFirstName",
-    "childBirthDate",
-    "childHireDate",
-    "parentLastName",
-    "parentFirstName",
-    "parentAddress",
-    "parentPhone",
-    "parentPajemploi",
-    "contractType",
-    "contractStart",
-    "contractEnd",
-    "weeklyHours",
-    "workedWeeks",
-    "absentWeeks",
-    "monthlyHours",
-    "monthlyDays",
-    "hourlyRate",
-    "monthlyGross",
-    "monthlyNet",
-    "maintenanceIndex",
-    "maintenanceFee",
-    "mealFee",
-    "snackFee",
-    "contractNotes"
-  ];
-
-  const data = {};
-
-  fields.forEach(id => {
-    const element = document.getElementById(id);
-    if(element) data[id] = element.value;
-  });
-
-  data.mealHabitual =
-    document.getElementById("mealHabitual").checked;
-
-  data.snackHabitual =
-    document.getElementById("snackHabitual").checked;
-
-  data.workdays = [];
-
-  data.dailyHours = {};
-
-  document.querySelectorAll(".workday").forEach(cb => {
-
-    const day = Number(cb.value);
-
-    if(cb.checked){
-
-      data.workdays.push(day);
-
-      data.dailyHours[day] = {
-        start: document.getElementById("scheduleStart" + day).value,
-        end: document.getElementById("scheduleEnd" + day).value
-      };
-
-    }
-
-  });
-
-  return data;
-}
-
-  let childFormSaved = true;
-
-function saveChildDraft(){
-
-  childFormSaved = false;
-
-  clearTimeout(childDraftTimer);
-
-  childDraftTimer = setTimeout(() => {
-
-    const data = getChildFormData();
-
-    localStorage.setItem(
-      getChildDraftKey(),
-      JSON.stringify(data)
-    );
-
-  }, 300);
-
-}
-
-function restoreChildDraft(){
-
-  const saved = localStorage.getItem(getChildDraftKey());
-
-  if(!saved) return false;
-
-  if(!confirm("Un brouillon de cette fiche a été retrouvé. Souhaites-tu le récupérer ?")){
-    return false;
-  }
-
-  try{
-
-    const data = JSON.parse(saved);
-
-    Object.keys(data).forEach(id => {
-
-      // Le rattachement à la famille reste celui choisi à l'ouverture.
-      if(id === "childFamilyId") return;
-
-      const element = document.getElementById(id);
-
-      if(element && typeof data[id] !== "object"){
-        element.value = data[id];
-      }
-
-    });
-
-    document.getElementById("mealHabitual").checked =
-      data.mealHabitual === true;
-
-    document.getElementById("snackHabitual").checked =
-      data.snackHabitual === true;
-
-    document.querySelectorAll(".workday").forEach(cb => {
-
-      const day = Number(cb.value);
-
-      cb.checked = (data.workdays || []).includes(day);
-
-      const hours = data.dailyHours?.[day] || {};
-
-      document.getElementById("scheduleStart" + day).value =
-        hours.start || "";
-
-      document.getElementById("scheduleEnd" + day).value =
-        hours.end || "";
-
-    });
-
-    childFormSaved = false;
-
-    return true;
-
-  }catch(error){
-
-    console.error("Erreur de récupération du brouillon :", error);
-    return false;
-
-  }
-
-}
-
 async function saveChild(){
+
+  alert("La sauvegarde démarre");
+  
 
   const firstName =
     document.getElementById("childFirstName").value.trim();
@@ -3283,9 +2971,7 @@ snackHabitual:
     JSON.stringify(children)
   );
 
-  clearTimeout(childDraftTimer);
-localStorage.removeItem(getChildDraftKey());
-  childFormSaved = true;
+ 
 
   // Synchronisation Supabase si la connexion et l'espace sont disponibles.
   try {
@@ -3408,7 +3094,6 @@ localStorage.removeItem(getChildDraftKey());
     return;
   }
 
-childFormSaved = true;
   
   programmerSauvegardeEspace();
 
