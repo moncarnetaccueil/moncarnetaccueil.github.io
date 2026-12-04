@@ -2660,6 +2660,7 @@ if(!child){
 
     document.getElementById("childHireDate").value =
       child.hireDate || "";
+      
 const parent = family?.parent1 || child.parent || {};
 
 const parentLastNameField = document.getElementById("parentLastName");
@@ -2678,6 +2679,36 @@ const parentPajemploiField = document.getElementById("parentPajemploi");
 if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child.parent?.pajemploi || "";
 
     const c = child.contract || {};
+
+      const champsAverifier = [
+  "contractType",
+  "contractStart",
+  "contractEnd",
+  "weeklyHours",
+  "workedWeeks",
+  "absentWeeks",
+  "monthlyHours",
+  "monthlyDays",
+  "hourlyRate",
+  "monthlyGross",
+  "monthlyNet",
+  "maintenanceIndex",
+  "maintenanceFee",
+  "mealFee",
+  "snackFee",
+  "mealHabitual",
+  "snackHabitual",
+  "contractNotes"
+];
+
+const champsManquants = champsAverifier.filter(
+  champ => !document.getElementById(champ)
+);
+
+if(champsManquants.length){
+  alert("Champs absents du formulaire :\n" + champsManquants.join("\n"));
+  return;
+}
 
     document.getElementById("contractType").value =
       c.type || "CDI";
