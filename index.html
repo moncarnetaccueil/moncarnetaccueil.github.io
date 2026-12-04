@@ -3200,21 +3200,20 @@ function renderFamilies(){
 
         </div>
 
-        <div class="actions" style="margin-top:15px;">
+       <div class="actions" style="margin-top:15px;">
 
-          <button class="btn small"
-            onclick="openFamilyModal('${family.id}')">
-            Modifier la famille
-          </button>
+  <button class="btn small"
+    onclick="openFamilyModal('${family.id}')">
+    Modifier la famille
+  </button>
 
-          <button class="btn light small"
-onclick="openFamilyModal('${family.id}')"
-＋ Ajouter un enfant
-          </button>
+  <button class="btn light small"
+    onclick="openChildModal(null, '${family.id}')">
+    ＋ Ajouter un enfant
+  </button>
 
-        </div>
+</div>
 
-      </div>
     `;
 
   }).join("");
