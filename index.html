@@ -2641,6 +2641,48 @@ if(!child){
 
     try {
 
+      const champsAverifier = [
+  "childModalTitle",
+  "childId",
+  "childFamilyId",
+  "childLastName",
+  "childFirstName",
+  "childBirthDate",
+  "childHireDate",
+  "contractType",
+  "contractStart",
+  "contractEnd",
+  "weeklyHours",
+  "workedWeeks",
+  "absentWeeks",
+  "monthlyHours",
+  "monthlyDays",
+  "hourlyRate",
+  "monthlyGross",
+  "monthlyNet",
+  "maintenanceIndex",
+  "maintenanceFee",
+  "mealFee",
+  "snackFee",
+  "mealHabitual",
+  "snackHabitual",
+  "contractNotes"
+];
+
+for(let day = 0; day <= 6; day++){
+  champsAverifier.push("scheduleStart" + day);
+  champsAverifier.push("scheduleEnd" + day);
+}
+
+const champsManquants = champsAverifier.filter(
+  champ => !document.getElementById(champ)
+);
+
+if(champsManquants.length){
+  alert("CHAMPS INTROUVABLES :\n" + champsManquants.join("\n"));
+  return;
+}
+
     document.getElementById("childModalTitle").textContent =
       "👶 Modifier l’enfant";
 
