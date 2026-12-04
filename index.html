@@ -2660,23 +2660,22 @@ if(!child){
 
     document.getElementById("childHireDate").value =
       child.hireDate || "";
+const parent = family?.parent1 || child.parent || {};
 
-    const parent = family?.parent1 || child.parent || {};
+const parentLastNameField = document.getElementById("parentLastName");
+if(parentLastNameField) parentLastNameField.value = parent.lastName || "";
 
-    document.getElementById("parentLastName").value =
-      parent.lastName || "";
+const parentFirstNameField = document.getElementById("parentFirstName");
+if(parentFirstNameField) parentFirstNameField.value = parent.firstName || "";
 
-    document.getElementById("parentFirstName").value =
-      parent.firstName || "";
+const parentAddressField = document.getElementById("parentAddress");
+if(parentAddressField) parentAddressField.value = family?.address || child.parent?.address || "";
 
-    document.getElementById("parentAddress").value =
-      family?.address || child.parent?.address || "";
+const parentPhoneField = document.getElementById("parentPhone");
+if(parentPhoneField) parentPhoneField.value = family?.phone || child.parent?.phone || "";
 
-    document.getElementById("parentPhone").value =
-      family?.phone || child.parent?.phone || "";
-
-    document.getElementById("parentPajemploi").value =
-      family?.pajemploi || child.parent?.pajemploi || "";
+const parentPajemploiField = document.getElementById("parentPajemploi");
+if(parentPajemploiField) parentPajemploiField.value = family?.pajemploi || child.parent?.pajemploi || "";
 
     const c = child.contract || {};
 
